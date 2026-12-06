@@ -17,7 +17,7 @@ const Register = () => {
            fname:Yup.string().required("نام الزامی است"),
            lname:Yup.string().required("نام خانوادگی الزامی است") ,
            phone:Yup.string().required(" شماره موبایل الزامی است").matches(/^09\d{9}$/,"شماره موبایل معتبر نیست"),
-           password:Yup.string().required("رمز عبور الزامی است").min(8,"پسورد باید حداقل شامل 8 کاراکتر باشد"),
+           password:Yup.string().required("رمز عبور الزامی است").min(8,"پسورد باید حداقل شامل 8 کاراکتر باشد").matches(/[A-Z]/,"رمز عبور باید حداقل یک حرف بزرگ انگلیسی داشته باشد"),
            email:Yup.string().required("مقدار ایمیل الزامی است").email("ایمیل معتبر وارد کنید")
         }
     )
@@ -31,8 +31,15 @@ const Register = () => {
     <Formik 
     initialValues={initialValues}
     validationSchema={validationSchema}
+    validateOnMount={true}
+    onSubmit={async (values) => {
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    console.log(values);
+    
+}}
     >
-        <Form>
+        {({isSubmitting,isValid})=>(
+             <Form>
              <div
             dir="rtl"
             className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-10"
@@ -69,9 +76,10 @@ const Register = () => {
                             placeholder="نام شما"
                             className="w-full h-12 rounded-xl border border-gray-200 bg-gray-50/70 px-4 text-sm outline-none transition-all placeholder:text-gray-400 focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-500/10"
                         />
-                        <ErrorMessage name="fname"
+                         <ErrorMessage  name="fname"
                         component={"div"}
                      className="text-red-800 text-xs text-center"/>
+
                     </div>
 
                     <div className="space-y-2">
@@ -139,9 +147,12 @@ const Register = () => {
 
                 <button
                     type="submit"
-                    className="w-full h-12 mt-8 rounded-xl bg-gradient-to-l from-violet-800 to-violet-600 text-white font-bold text-sm shadow-lg shadow-violet-600/20 transition-all hover:shadow-xl hover:shadow-violet-600/30 hover:-translate-y-0.5 active:translate-y-0"
+                    disabled={!isValid}
+                    className="w-full h-12 mt-8 rounded-xl bg-violet-600 text-white font-bold text-sm shadow-lg shadow-violet-600/20 transition-all hover:shadow-xl hover:shadow-violet-600/30 hover:-translate-y-0.5 active:translate-y-0
+                    disabled:text-white disabled:bg-gray-600
+                    "
                 >
-                    ثبت نام
+                   {isSubmitting?"درحال ثبت نام...":"ثبت نام"}
                 </button>
 
                 <p className="text-center text-sm text-gray-500 mt-6">
@@ -153,7 +164,7 @@ const Register = () => {
             </div>
         </div>
         </Form>
-        
+        ) }
     </Formik>
        
     );
