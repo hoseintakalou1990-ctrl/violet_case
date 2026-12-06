@@ -4,6 +4,7 @@ import { Routes, Route } from "react-router-dom";
 import Cart from "./Cart";
 import Layout from "./Layout";
 import Home from "./Home";
+import Register from "./Register";
 
 const App = () => {
     const [cart, setCart] = useState([]);
@@ -42,6 +43,7 @@ function addToCart(product) {
                     />
                 </Route>
                    <Route path="cart" element={<Cart cart={cart} />} />
+                   <Route path="register" element={<Register />} />
             </Routes>
     );
 };

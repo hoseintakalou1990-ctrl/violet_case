@@ -19,7 +19,7 @@ const Carousel= ({ onAdd })=> {
     640: { slidesPerView: 2 },
     1024: { slidesPerView: 5 },
   }}   
-       spaceBetween={10} slidesPerView={2 }>
+       spaceBetween={10} slidesPerView={5 }>
         
    {products.map((product) => (
           <SwiperSlide key={product.id}>

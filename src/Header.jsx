@@ -11,7 +11,7 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import Sidebar from "./Sidebar1";
 import SearchBox from "./SearchBox";
 import violetLogo from "./assets/violetlogo.png";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const Header = ({ cartCount }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -98,13 +98,13 @@ const Header = ({ cartCount }) => {
 
                     {/* User Actions */}
                     <div className="order-2 flex shrink-0 items-center gap-3 md:gap-5">
-                        <button className="flex flex-col items-center gap-1 cursor-pointer">
+                        <Link to={"/Register"} className="flex flex-col items-center gap-1 cursor-pointer">
                             <AiOutlineUser className="text-xl md:text-2xl text-violet-700" />
 
                             <span className="hidden sm:block text-xs md:text-sm">
                                 حساب کاربری
                             </span>
-                        </button>
+                        </Link>
 
                         <button className="flex flex-col items-center gap-1 cursor-pointer">
                             <MdFavoriteBorder className="text-xl md:text-2xl text-violet-700" />
