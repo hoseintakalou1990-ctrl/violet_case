@@ -1,10 +1,13 @@
-import { ErrorMessage, FastField, Formik ,Form} from "formik";
+import { ErrorMessage, FastField, Formik ,Form, Field} from "formik";
 import violetLogo from "./assets/violetlogo.png";
 import * as Yup from "yup"
-import React from "react";
+import React, { useState } from "react";
+import { FiEye } from "react-icons/fi";
+import { FiEyeOff } from "react-icons/fi";
 
 const Register = () => {
 
+    const[showpassword,setpassword]=useState(false)
     const initialValues= {
         fname:"",
         lname:"",
@@ -113,16 +116,19 @@ const Register = () => {
                      className="text-red-800 text-xs text-center"/>
                 </div>
 
-                <div className="mt-5 space-y-2">
+                <div className=" relative mt-5 space-y-2">
                     <label className="block text-sm font-semibold text-gray-700">
                         رمز عبور
                     </label>
-                    <FastField
-                        type="password"
+                    <Field
+                        type={showpassword?"text":"password"}
                          name="password"
                         placeholder="رمز عبور خود را وارد کنید"
                         className="w-full h-12 rounded-xl border border-gray-200 bg-gray-50/70 px-4 text-sm outline-none transition-all placeholder:text-gray-400 focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-500/10"
                     />
+                    <button className="absolute left-2 top-11" type="button" onClick={()=> setpassword(!showpassword) }>
+                        {showpassword?<FiEye />:<FiEyeOff />}
+                    </button>
                     <ErrorMessage
                      name="password"
                      component={"div"}
