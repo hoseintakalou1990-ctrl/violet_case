@@ -14,7 +14,7 @@ const Register = () => {
     }
     const validationSchema=Yup.object(
         {
-           fname:Yup.string().required("نا الزامی است"),
+           fname:Yup.string().required("نام الزامی است"),
            lname:Yup.string().required("نام خانوادگی الزامی است") ,
            phone:Yup.string().required(" شماره موبایل الزامی است").matches(/^09\d{9}$/,"شماره موبایل معتبر نیست"),
            password:Yup.string().required("رمز عبور الزامی است").min(8,"پسورد باید حداقل شامل 8 کاراکتر باشد"),
