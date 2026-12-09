@@ -4,6 +4,7 @@ import * as Yup from "yup"
 import React, { useState } from "react";
 import { FiEye } from "react-icons/fi";
 import { FiEyeOff } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 const Register = () => {
 
@@ -24,10 +25,6 @@ const Register = () => {
            email:Yup.string().required("مقدار ایمیل الزامی است").email("ایمیل معتبر وارد کنید")
         }
     )
-
-
-
-
     return (
 
         
@@ -38,6 +35,7 @@ const Register = () => {
     onSubmit={async (values) => {
     await new Promise((resolve) => setTimeout(resolve, 3000));
     console.log(values);
+    localStorage.setItem("user",JSON.stringify(values))
     
 }}
     >
@@ -161,12 +159,12 @@ const Register = () => {
                    {isSubmitting?"درحال ثبت نام...":"ثبت نام"}
                 </button>
 
-                <p className="text-center text-sm text-gray-500 mt-6">
+                <Link to={"/Login"} className="text-center text-sm text-gray-500 mt-6">
                     قبلاً حساب کاربری ساخته‌اید؟
                     <span className="text-violet-700 font-bold mr-1 cursor-pointer hover:text-violet-900">
                         ورود به حساب
                     </span>
-                </p>
+                </Link>
             </div>
         </div>
         </Form>
